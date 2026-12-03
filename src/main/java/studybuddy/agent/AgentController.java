@@ -65,10 +65,11 @@ public class AgentController {
         }
         List<Course> courses = materialService.listCourses();
         Course selected = selectedCourse(courseId, courses);
-        AgentResponse response = planner.run(goal, buildContext(courses, selected), memory, toolManager,
+        String guarded = QuotedTextGuard.guard(goal);
+        AgentResponse response = planner.run(guarded, buildContext(courses, selected), memory, toolManager,
                 new AgentTrace(onStep));
 
-        memory.addTurn(true, goal);
+        memory.addTurn(true, guarded);
         memory.addTurn(false, withCreatedItems(response));
         if (response.status() != AgentResponse.Status.FAILED) {
             eventBus.publish(StudyEvent.of(StudyEvent.Type.COACH_RESPONDED, selected == null ? 0 : selected.getId(),

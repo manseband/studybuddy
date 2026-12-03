@@ -19,11 +19,13 @@ import picocli.CommandLine.Option;
 import studybuddy.application.ApplicationFactory;
 import studybuddy.application.StudyAgentFacade;
 import studybuddy.config.AppConfig;
+import studybuddy.presentation.eval.EvalSession;
 
 /**
  * Root of the {@code studybuddy} command line. Every subcommand talks only to the
  * {@link StudyAgentFacade}. With {@code --json}, results and errors are printed as JSON
  * (used by the KUMA test harness in Stage 3); otherwise as readable text.
+ * {@code studybuddy --eval-session} starts the KUMA evaluation session instead ({@link EvalSession}).
  */
 @Command(name = "studybuddy", mixinStandardHelpOptions = true, version = "StudyBuddy 0.1",
         description = "StudyBuddy: an AI study and learning agent for your course materials.",
@@ -51,6 +53,9 @@ public class StudyAgentCli implements Runnable {
     }
 
     public static void main(String[] args) {
+        if (args.length == 1 && args[0].equals(EvalSession.FLAG)) {
+            System.exit(EvalSession.runOnConsole(() -> ApplicationFactory.create(AppConfig.load())));
+        }
         StudyAgentCli cli = new StudyAgentCli(() -> ApplicationFactory.create(AppConfig.load()));
         System.exit(cli.execute(args));
     }

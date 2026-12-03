@@ -43,3 +43,10 @@ desktop.ini
 
 docs/
 CLAUDE.md
+
+# KUMA evaluation (Stage 3): build copy of the jar and raw run output
+/kuma/my-agent.jar
+/kuma/results/
+/kuma/catalog.json
+# The prepared starting database for KUMA Cases is committed on purpose (no keys or personal data in it)
+!/kuma/seed/studybuddy.db
