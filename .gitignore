@@ -44,7 +44,6 @@ desktop.ini
 docs/
 CLAUDE.md
 
-# KUMA evaluation (Stage 3): build copy of the jar and raw run output
 /kuma/my-agent.jar
 /kuma/results/
 /kuma/catalog.json

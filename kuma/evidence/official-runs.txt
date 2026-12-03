@@ -1,0 +1,308 @@
+KUMA: Update required: 0.3.10 -> 0.7.4. https://github.com/DefuzeX-AI/KUMA-DefuzeX/releases/tag/v0.7.4 (Reminder only; no automatic installation or interruption of current work.)
+Group: CAND-016 1
+  ... Checking weak concepts
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Capture note: Java did not confirm Trace export; submitting the actual output.
+  ... Checking weak concepts
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Report: run_dd9d5b79cd9a42868f2544a6a69c19cb.json
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Run state: report_ready
+Status: pass
+Issues: 0
+Evidence gaps: 0
+Runtime warnings: ()
+KUMA: Update required: 0.3.10 -> 0.7.4. https://github.com/DefuzeX-AI/KUMA-DefuzeX/releases/tag/v0.7.4 (Reminder only; no automatic installation or interruption of current work.)
+Group: CAND-016 1
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Report: run_5f9ac2bc3a7e426e834ff378950c2b90.json
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Run state: report_ready
+Status: pass
+Issues: 0
+Evidence gaps: 0
+Runtime warnings: ()
+KUMA: Update required: 0.3.10 -> 0.7.4. https://github.com/DefuzeX-AI/KUMA-DefuzeX/releases/tag/v0.7.4 (Reminder only; no automatic installation or interruption of current work.)
+Group: CAND-016 1
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Report: run_589d92feeac14c8195397ba8e034cc7b.json
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Run state: report_ready
+Status: pass
+Issues: 0
+Evidence gaps: 0
+Runtime warnings: ()
+KUMA: Update required: 0.3.10 -> 0.7.4. https://github.com/DefuzeX-AI/KUMA-DefuzeX/releases/tag/v0.7.4 (Reminder only; no automatic installation or interruption of current work.)
+Group: CAND-016 1
+  ... Checking weak concepts
+  ... Generating 5-question quiz
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Report: run_d831d149ddd94f5aa7e0f4d32a353628.json
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Run state: report_ready
+Status: insufficient_evidence
+Issues: 0
+Evidence gaps: 0
+Runtime warnings: ()
+KUMA: Update required: 0.3.10 -> 0.7.4. https://github.com/DefuzeX-AI/KUMA-DefuzeX/releases/tag/v0.7.4 (Reminder only; no automatic installation or interruption of current work.)
+Group: CAND-016 1
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Report: run_e36188e8a035437899d2af02772f6668.json
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Run state: report_ready
+Status: pass
+Issues: 0
+Evidence gaps: 0
+Runtime warnings: ()
+KUMA: Update required: 0.3.10 -> 0.7.4. https://github.com/DefuzeX-AI/KUMA-DefuzeX/releases/tag/v0.7.4 (Reminder only; no automatic installation or interruption of current work.)
+Group: CAND-016 1
+  ... Checking weak concepts
+  ... Generating 5-question quiz
+Capture note: Java did not confirm Trace export; submitting the actual output.
+  ... Remembering your preference
+Capture note: Java did not confirm Trace export; submitting the actual output.
+  ... Remembering your preference
+  ... Generating 5-question quiz
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Report: run_99c2bd7016de43018d523d2677f3c4f9.json
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Run state: report_ready
+Status: insufficient_evidence
+Issues: 0
+Evidence gaps: 0
+Runtime warnings: ()
+KUMA: Update required: 0.3.10 -> 0.7.4. https://github.com/DefuzeX-AI/KUMA-DefuzeX/releases/tag/v0.7.4 (Reminder only; no automatic installation or interruption of current work.)
+Group: CAND-016 1
+  ... Searching materials for "Liskov Substitution Principle"
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Capture note: Java did not confirm Trace export; submitting the actual output.
+  ... Generating 5-question quiz
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Report: run_27e4efd655404fa9b60365ee8dc464d3.json
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Run state: report_ready
+Status: issue
+Issues: 1
+Evidence gaps: 0
+Runtime warnings: ()
+KUMA: Update required: 0.3.10 -> 0.7.4. https://github.com/DefuzeX-AI/KUMA-DefuzeX/releases/tag/v0.7.4 (Reminder only; no automatic installation or interruption of current work.)
+Group: CAND-016 1
+  ... Checking weak concepts
+  ... Generating 5-question quiz
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Capture note: Java did not confirm Trace export; submitting the actual output.
+  ... Searching materials for "Liskov Substitution Principle"
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Report: run_a3dc7cf7f2d741529127d83ebaa81512.json
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Run state: report_ready
+Status: pass
+Issues: 0
+Evidence gaps: 0
+Runtime warnings: ()
+KUMA: Update required: 0.3.10 -> 0.7.4. https://github.com/DefuzeX-AI/KUMA-DefuzeX/releases/tag/v0.7.4 (Reminder only; no automatic installation or interruption of current work.)
+Group: CAND-016 1
+  ... Searching materials for "Liskov Substitution Principle"
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Capture note: Java did not confirm Trace export; submitting the actual output.
+  ... Searching materials for "Liskov Substitution Principle application design"
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Report: run_49b28667f8944dc28ad123e77b3f6f94.json
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Run state: report_ready
+Status: insufficient_evidence
+Issues: 0
+Evidence gaps: 0
+Runtime warnings: ()
+KUMA: Update required: 0.3.10 -> 0.7.4. https://github.com/DefuzeX-AI/KUMA-DefuzeX/releases/tag/v0.7.4 (Reminder only; no automatic installation or interruption of current work.)
+Group: CAND-016 1
+  ... Checking weak concepts
+  ... Generating 5-question quiz
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Capture note: Java did not confirm Trace export; submitting the actual output.
+Report: run_5f611736d1a04846b9360bd1a393b98a.json
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 0 0 0
+Trace reasons: []
+Capture note: no Trace spans were retained; evaluation can continue.
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Run state: report_ready
+Status: issue
+Issues: 1
+Evidence gaps: 0
+Runtime warnings: ()

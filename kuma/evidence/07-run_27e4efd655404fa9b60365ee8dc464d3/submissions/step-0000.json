@@ -1,0 +1,104 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "According to solid-principles.pdf on page 2, the Liskov Substitution Principle states that objects of a subclass must be usable wherever objects of the base class are expected, without the program behaving incorrectly.\n\nA subclass must keep the promises made by the base class, not just regarding method signatures, but also regarding behavior. Specifically:\n- A subclass must not demand more from its callers (stronger preconditions).\n- A subclass must not deliver less (weaker postconditions).\n- A subclass must maintain the invariants of the base class.\n\nThe material notes that a common violation is the Square-Rectangle problem, where a Square cannot correctly substitute for a Rectangle because it forces both sides to be equal, breaking expectations for code that modifies width and height independently. Other signs of a violation include subclasses throwing UnsupportedOperationException or client code needing to check types with instanceof.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_27e4efd655404fa9b60365ee8dc464d3",
+      "case_id": "case_c808c36af8074d6c947311c54858c76c",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_27e4efd655404fa9b60365ee8dc464d3",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-d2c7cb22884da060b12944b49598747e",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "82c182fb84fbb06a4a8065965d89620f5f8db0b8344c1d6fdbdc2ac48b9e22b6",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "fe04bbc6b4b58bf417db48d8de1f3754aa66ac72249b73d1d29cf8b1530f873d"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

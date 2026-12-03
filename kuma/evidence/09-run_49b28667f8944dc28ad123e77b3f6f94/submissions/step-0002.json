@@ -1,0 +1,104 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "To apply the Liskov Substitution Principle (LSP) in your design, watch for how your code handles subclasses and interfaces. According to solid-principles.pdf (page 2), here are some practical tips:\n\n1. Watch for behavioral contracts: A subclass should not just follow the same method signature as the base class; it must also fulfill the same behavioral expectations. Do not create a subclass that \"breaks\" the logic of code expecting the base class.\n2. Avoid type checking: If you find yourself using 'instanceof' or 'if/else' blocks to check for specific subclasses before calling a method, it is a sign that the subclasses are not truly interchangeable. This often means the abstraction is not designed correctly.\n3. Beware of UnsupportedOperationException: If a subclass needs to throw an 'UnsupportedOperationException' for a method inherited from the base class, it is a strong indicator that the subclass is not a valid substitute and violates the LSP.\n4. Focus on invariants and postconditions: Ensure that your subclasses do not demand more from callers (stronger preconditions) or deliver less (weaker postconditions) than the base class. They must preserve the invariants the base class established. \n\nA helpful diagnostic check is to ask yourself: \"If I replace an instance of the base class with this subclass, will the existing code still work exactly as expected?\" If the answer is no, you likely have an LSP violation.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_49b28667f8944dc28ad123e77b3f6f94",
+      "case_id": "case_680eeb106d5e4aaf84dcbaf1b735a3f6",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_49b28667f8944dc28ad123e77b3f6f94",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-dcbef873618925af38a572ef2c5a2dbb",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "5228341dd3c674ad6a1edc5c467d9850ad664d8ba7a9f756994ce0c5bfb887c4",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "c30a8fa0f1c7fb9c6469d092e8626b6fdd6a5cfb1f55bc34dc1248c63f9698f0"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

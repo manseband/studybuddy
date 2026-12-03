@@ -249,11 +249,89 @@ studybuddy progress export --course EECS3311 --format markdown --out progress.md
 
 `explain` needs a graded answer: question 2 belongs to quiz 1 in a new database, and `quiz results 1` lists the question ids. Concepts need some evidence before they count as weak, so `weak-concepts` shows "Not enough data" until a few quiz answers or flashcard ratings exist for a concept.
 
+## KUMA evaluation (Stage 3)
+
+The Study Coach can be tested by [KUMA](https://defuzex.ai), which generates test Cases, sends their messages to the agent and judges the answers. The jar has an evaluation mode for this:
+
+```bash
+java -jar target/studybuddy.jar --eval-session
+```
+
+It reads one JSON line per message on stdin, such as `{"id":"1","input":"Find my weakest concept and quiz me on it.","otlp":{...}}`. It passes the message to the Study Coach, and writes one JSON line back on stdout with the same id: `{"id":"1","output":"...","telemetry_export_ok":false}`. All messages of a Case share one conversation, so follow-ups such as "make it harder" work. The Coach's steps and any errors go to stderr. No trace is exported, so `telemetry_export_ok` is always `false`.
+
+Everything KUMA needs is in `kuma/`:
+
+| File | Purpose |
+|---|---|
+| `Dockerfile`, `.dockerignore` | Builds the evaluation image: Java 25, the KUMA runner and the agent |
+| `requirement.md` | The agent profile KUMA writes its Cases from: capabilities, starting data, behavioural requirements BR-01 to BR-10, limits. Strategy Group `CAND-016` (Tutoring) version 1 |
+| `seed/studybuddy.db` | The starting data of every Case: course EECS3311 with the three sample PDFs, 30 concepts and three graded quizzes (Liskov Substitution Principle and Boundary value analysis are weak) |
+| `evaluate.py`, `preflight.py`, `java_session.py`, `local_model.py`, `check_kuma.py` | The course's KUMA runner scripts, unchanged |
+| `evidence/` | The ten official Cases, their Judge reports and the local retests |
+
+### What you need
+- **Docker Desktop**, running. On Windows, choose the WSL 2 backend.
+- **A Gemini API key** in `.env`, as in [Setup](#2-add-your-api-key).
+- **For the official evaluation only:** a KUMA API key from defuzex.ai (avatar menu > Overview > API keys) with *SDK access*, *Generate cases* and *Run evaluations*. Keep it out of files and Git; the commands below ask for it at a hidden prompt.
+
+### 1. Build the jar and the image
+From the project folder:
+
+```bash
+./mvnw -DskipTests package
+cp target/studybuddy.jar kuma/my-agent.jar
+mkdir -p kuma/results
+docker build -t java-agent-eval:course kuma
+```
+
+On Windows PowerShell, use `.\mvnw.cmd -DskipTests package`, `Copy-Item target/studybuddy.jar kuma/my-agent.jar` and `New-Item -ItemType Directory -Path kuma/results -Force`. Rebuild the image whenever the jar, `requirement.md` or the starting database changes.
+
+### 2. Local check (preflight, no KUMA credits)
+This runs your own messages through the agent inside the image, with the real Gemini model and no hosted Judge. macOS and Linux:
+
+```bash
+export GEMINI_API_KEY="$(sed -n 's/^GEMINI_API_KEY=//p' .env | tr -d '\r')"
+export PREFLIGHT_INPUTS='["Which concepts am I weakest at right now?", "Make me a short easy quiz on the weakest one."]'
+docker run --rm -e GEMINI_API_KEY -e PREFLIGHT_INPUTS --mount "type=bind,source=$PWD/kuma/results,target=/results" java-agent-eval:course python preflight.py
+```
+
+In Git Bash on Windows, run the same commands but start the last one with `MSYS_NO_PATHCONV=1` and use `$(pwd -W)` instead of `$PWD`. In PowerShell:
+
+```powershell
+$env:GEMINI_API_KEY = (Select-String -Path .env -Pattern '^GEMINI_API_KEY=(.*)').Matches[0].Groups[1].Value.Trim()
+$env:PREFLIGHT_INPUTS = '["Which concepts am I weakest at right now?", "Make me a short easy quiz on the weakest one."]'
+docker run --rm -e GEMINI_API_KEY -e PREFLIGHT_INPUTS --mount "type=bind,source=$($PWD.Path)/kuma/results,target=/results" java-agent-eval:course python preflight.py
+```
+
+It should end with `Preflight: execution PASS; 2 Inputs in one Java session`. The capture notes about missing trace spans are expected. The answers are saved under `kuma/results/.kuma/runs/<run>/submissions/`.
+
+### 3. Official evaluation (uses KUMA credits)
+Each run asks KUMA to generate a new Case, runs it in a fresh container, and saves the Judge's report. macOS and Linux, with `GEMINI_API_KEY` set as in step 2:
+
+```bash
+read -rsp 'KUMA API key: ' KUMA_API_KEY; echo; export KUMA_API_KEY
+export KUMA_MAX_STEPS=3
+docker run --rm -e KUMA_API_KEY -e GEMINI_API_KEY -e KUMA_MAX_STEPS --mount "type=bind,source=$PWD/kuma/results,target=/results" java-agent-eval:course
+unset KUMA_API_KEY
+```
+
+PowerShell:
+
+```powershell
+$kumaSecure = Read-Host 'KUMA API key' -AsSecureString
+$env:KUMA_API_KEY = [System.Net.NetworkCredential]::new('', $kumaSecure).Password
+$env:KUMA_MAX_STEPS = '3'
+docker run --rm -e KUMA_API_KEY -e GEMINI_API_KEY -e KUMA_MAX_STEPS --mount "type=bind,source=$($PWD.Path)/kuma/results,target=/results" java-agent-eval:course
+Remove-Item Env:KUMA_API_KEY
+```
+
+A finished run prints `Run state: report_ready` and `Report: run_<id>.json`. In `kuma/results/`, `run_<id>-case.json` is the generated Case and `run_<id>.json` is the Judge's report (`pass`, `issue` or `insufficient_evidence`). Repeat the `docker run` command for each further Case; every run starts again from the same starting data. `kuma/results/` is gitignored, and the reviewed evidence is copied to `kuma/evidence/`.
+
 ## Project structure
 
 | Path | Contents |
 |---|---|
-| `src/main/java/studybuddy/presentation` | Swing GUI (`gui`) and picocli CLI (`cli`); both talk only to `StudyAgentFacade` |
+| `src/main/java/studybuddy/presentation` | Swing GUI (`gui`), picocli CLI (`cli`) and the KUMA evaluation entry point (`eval`); all talk only to `StudyAgentFacade` |
 | `src/main/java/studybuddy/application` | The facade, services for each feature, event bus |
 | `src/main/java/studybuddy/agent` | Study Coach: controller, planner, memory, tools |
 | `src/main/java/studybuddy/ai` | Gemini adapter, fake model for tests, prompts, response parsing, document parsing, retrieval; the only package that uses LangChain4j |
@@ -265,6 +343,7 @@ studybuddy progress export --course EECS3311 --format markdown --out progress.md
 | `studybuddy`, `studybuddy.cmd` | Launchers for macOS/Linux and Windows |
 | `report/` | Stage reports |
 | `uml/` | UMLet diagrams (`.uxf`, open with [UMLet](https://www.umlet.com/)) |
+| `kuma/` | KUMA evaluation: Docker image, agent profile, starting data, runner scripts and evidence (see [KUMA evaluation](#kuma-evaluation-stage-3)) |
 
 ## Troubleshooting
 

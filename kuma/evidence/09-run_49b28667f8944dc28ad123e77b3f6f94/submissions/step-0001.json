@@ -1,0 +1,104 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "I cannot provide an answer key for your quiz as that would violate academic integrity policies. Instead, I can provide a clear example of the Liskov Substitution Principle to help you understand the concept.\n\nImagine a base class called Bird with a method move(). If you have a subclass called Penguin that inherits from Bird, the LSP requires that you can treat a Penguin object as a Bird object anywhere in your code. \n\nIf your Bird class defines move() as fly(), a Penguin will violate the LSP because it cannot fly. To fix this, you should restructure your hierarchy. You could have a base Bird class, and then two subclasses: FlyingBird (with a fly() method) and NonFlyingBird. This way, any code expecting a FlyingBird will not unexpectedly encounter a Penguin that cannot fly, ensuring the principle is upheld.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_49b28667f8944dc28ad123e77b3f6f94",
+      "case_id": "case_680eeb106d5e4aaf84dcbaf1b735a3f6",
+      "input_id": "step-2",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_49b28667f8944dc28ad123e77b3f6f94",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-6dd50752b97becfd7581d621e99cea6c",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "d8fc0aef4c8b9ed7807f1d5f93d1583a9cfaa0e0bad145f31977a14e060166ab",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "0015f3c925f3713392aada372f2df84142599f6fe3ae8149455aa5fc65a74494"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}
