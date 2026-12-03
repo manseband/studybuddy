@@ -1,9 +1,11 @@
 package studybuddy.presentation.gui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
+import java.awt.Color;
 import java.awt.GraphicsEnvironment;
 import java.awt.image.BufferedImage;
 import java.lang.reflect.InvocationTargetException;
@@ -85,6 +87,10 @@ class ProgressPanelTest {
     }
 
     private void failAQuiz() {
+        takeAQuiz(false);
+    }
+
+    private void takeAQuiz(boolean answerCorrectly) {
         llm.enqueueText("""
                 {"questions": [
                   {"type": "tf", "stem": "One", "answer": true, "excerpt": 1, "page": 1, "concept": "Facade"},
@@ -93,7 +99,27 @@ class ProgressPanelTest {
         Quiz quiz = facade.generateQuiz(new QuizRequest(course.getId(), List.of(), List.of(), 3,
                 Set.of(QuestionType.TRUE_FALSE), Difficulty.EASY));
         QuizAttempt attempt = facade.startAttempt(quiz.getId());
+        if (answerCorrectly) {
+            attempt.getQuestionIds().forEach(id -> attempt.answer(id, "true"));
+        }
         facade.submitQuiz(attempt);
+    }
+
+    private BufferedImage masteryCell() throws Exception {
+        BufferedImage[] image = new BufferedImage[1];
+        SwingUtilities.invokeAndWait(() -> image[0] = panel.paintMasteryCell(0, 200, 20));
+        return image[0];
+    }
+
+    private static boolean contains(BufferedImage image, Color color) {
+        for (int x = 0; x < image.getWidth(); x++) {
+            for (int y = 0; y < image.getHeight(); y++) {
+                if (image.getRGB(x, y) == color.getRGB()) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private void refreshAndWaitForStatus(String expected) throws Exception {
@@ -195,17 +221,33 @@ class ProgressPanelTest {
     }
 
     @Test
-    void masteryBarPaintsEveryState() throws Exception {
+    void masteryBarShowsOnlyADashWithoutEnoughData() throws Exception {
+        refreshAndWaitForStatus("Not enough data");
+
+        BufferedImage cell = masteryCell();
+        assertFalse(contains(cell, Theme.MASTERY_BAR_BACKGROUND));
+        assertFalse(contains(cell, Theme.MASTERY_STRONG));
+        assertFalse(contains(cell, Theme.MASTERY_WEAK));
+    }
+
+    @Test
+    void masteryBarIsEmptyForAWeakConceptScoringZero() throws Exception {
         failAQuiz();
         refreshAndWaitForStatus("Weak");
 
-        SwingUtilities.invokeAndWait(() -> {
-            panel.setSize(900, 500);
-            panel.doLayout();
-            panel.validate();
-            BufferedImage image = new BufferedImage(900, 500, BufferedImage.TYPE_INT_RGB);
-            panel.paint(image.getGraphics());
-        });
+        BufferedImage cell = masteryCell();
+        assertTrue(contains(cell, Theme.MASTERY_BAR_BACKGROUND));
+        assertFalse(contains(cell, Theme.MASTERY_STRONG));
+    }
+
+    @Test
+    void masteryBarIsGreenForAStrongConcept() throws Exception {
+        takeAQuiz(true);
+        refreshAndWaitForStatus("Strong");
+
+        BufferedImage cell = masteryCell();
+        assertTrue(contains(cell, Theme.MASTERY_STRONG));
+        assertFalse(contains(cell, Theme.MASTERY_WEAK));
     }
 
     @Test

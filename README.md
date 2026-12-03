@@ -64,7 +64,7 @@ Other settings (models, database path, chunk size and so on) have defaults in `s
 
 On Windows: `mvnw.cmd verify`
 
-This compiles the code, runs the JUnit tests and builds `target/studybuddy.jar`, which contains everything needed to run. The tests never call Gemini; they use a scripted fake model. For a faster build without tests, use `./mvnw -DskipTests package`. Rebuild after pulling new changes.
+This compiles the code, runs the JUnit tests and builds `target/studybuddy.jar`, which contains everything needed to run. The tests never call Gemini; they use a scripted fake model. The JaCoCo test coverage report is written to `target/site/jacoco/index.html`. For a faster build without tests, use `./mvnw -DskipTests package`. Rebuild after pulling new changes.
 
 ## Running
 

@@ -5,6 +5,7 @@ import java.awt.Component;
 import java.awt.FlowLayout;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -195,6 +196,17 @@ public class ProgressPanel extends FeaturePanel {
     /** The status column of a row; used by tests. */
     String statusAt(int row) {
         return (String) model.getValueAt(row, 4);
+    }
+
+    /** Draws the mastery cell of a row with the table's own renderer; used by tests. */
+    BufferedImage paintMasteryCell(int row, int width, int height) {
+        Component cell = table.prepareRenderer(table.getCellRenderer(row, MASTERY_COLUMN), row, MASTERY_COLUMN);
+        cell.setSize(width, height);
+        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        Graphics graphics = image.getGraphics();
+        cell.paint(graphics);
+        graphics.dispose();
+        return image;
     }
 
     /** The diagnosis text; used by tests. */
